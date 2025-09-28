@@ -10,6 +10,7 @@ import {
   searchAndZoomTool,
   findNodesTool,
   resetCameraTool,
+  findPathTool,
 } from './cedar-tools';
 
 // Define the schemas for our tools based on what we registered in page.tsx
@@ -77,6 +78,7 @@ export const TOOL_REGISTRY = {
     searchAndZoomTool,
     findNodesTool,
     resetCameraTool,
+    findPathTool,
   },
 };
 
@@ -88,4 +90,5 @@ export const ALL_TOOLS = [
   searchAndZoomTool,
   findNodesTool,
   resetCameraTool,
+  findPathTool,
 ];

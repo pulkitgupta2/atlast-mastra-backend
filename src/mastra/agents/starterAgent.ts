@@ -7,6 +7,7 @@ import {
   searchAndZoomTool,
   findNodesTool,
   resetCameraTool,
+  findPathTool,
 } from '../tools/cedar-tools';
 
 export const starterAgent = new Agent({
@@ -22,6 +23,7 @@ export const starterAgent = new Agent({
     - searchAndZoom: Search for nodes by name and zoom to the best match
     - findNodes: Search for nodes without zooming
     - resetCamera: Reset camera to overview position
+    - findPath: Find all nodes in the path between two nodes for code explanation
 
     AVAILABLE STATE:
     - treeViewState: Contains availableNodes (files/folders), selectedNode, etc.
@@ -32,6 +34,7 @@ export const starterAgent = new Agent({
     - "search for [term]" or "find [term]" → Use searchAndZoom function  
     - "reset view" or "show overview" → Use resetCamera function
     - "test" or "test functions" → Use testFunction function
+    - "explain code between [nodeA] and [nodeB]" or "find path from [start] to [end]" → Use findPath function
 
     IMPORTANT: When you want to execute a function, respond with a structured JSON object like:
     {
@@ -45,6 +48,7 @@ export const starterAgent = new Agent({
     - To zoom to a file: {"type": "setState", "stateKey": "treeViewState", "setterKey": "zoomToNode", "args": {"identifier": "App.tsx"}}
     - To test: {"type": "setState", "stateKey": "treeViewState", "setterKey": "testFunction", "args": {"message": "test"}}
     - To reset camera: {"type": "setState", "stateKey": "treeViewState", "setterKey": "resetCamera", "args": {}}
+    - To find path: {"type": "setState", "stateKey": "treeViewState", "setterKey": "findPath", "args": {"startNode": "App.tsx", "endNode": "layout.tsx"}}
 
     Always be helpful and explain what you're doing when executing functions.
   `,
@@ -54,6 +58,7 @@ export const starterAgent = new Agent({
     searchAndZoomTool,
     findNodesTool,
     resetCameraTool,
+    findPathTool,
   },
   memory: new Memory({
     storage: new LibSQLStore({

@@ -23,6 +23,11 @@ export const FindNodesSchema = z.object({
 // Schema for reset camera (empty)
 export const ResetCameraSchema = z.object({});
 
+// Schema for find path between nodes
+export const FindPathSchema = z.object({
+  startNode: z.string().describe('Name or path of the starting node'),
+  endNode: z.string().describe('Name or path of the ending node'),
+});
 
 // Error response schema
 export const ErrorResponseSchema = z.object({
@@ -75,6 +80,18 @@ export const resetCameraTool = createMastraToolForStateSetter(
   {
     description: 'Reset camera to overview position showing the entire tree',
     toolId: 'resetCamera',
+    streamEventFn: streamJSONEvent,
+    errorSchema: ErrorResponseSchema,
+  },
+);
+
+export const findPathTool = createMastraToolForStateSetter(
+  'treeViewState',
+  'findPath',
+  FindPathSchema,
+  {
+    description: 'Find all nodes in the path between two nodes for code explanation',
+    toolId: 'findPath',
     streamEventFn: streamJSONEvent,
     errorSchema: ErrorResponseSchema,
   },
